@@ -1,0 +1,25 @@
+EDA (vẽ phân phối nhãn, lưu hình ra outputs/):
+
+python main.py --eda --data_dir data --output_dir outputs
+
+Huấn luyện (ví dụ 20 epoch, batch 64):
+
+python main.py --training --data_dir data --model_dir models --epochs 20 --batch_size 64 --learning_rate 0.001
+
+Đánh giá (xuất metrics + confusion matrix vào outputs/):
+
+python main.py --evaluation --data_dir data --model_dir models --output_dir outputs
+
+
+Dự đoán 1 ảnh mới:
+
+python main.py --inference --model_dir models --image_path path\to\your_image.jpg
+
+
+(Tuỳ chọn) Chạy app Streamlit:
+
+streamlit run scripts/streamlit_app.py -- --model_path models/best_model.h5
+lenh chay : 
+lenh 1 : python scripts\inference.py --model_dir models --image_path "data\Test\12589.png" --tta --auto_mask --min_conf 0.50
+lenh 2 : python scripts/inference.py --model_dir models --image_path "data\Test\13007.png"  
+lenh chay UI ( giao dien ) : python -m streamlit run .\scripts\streamlit_app.py
